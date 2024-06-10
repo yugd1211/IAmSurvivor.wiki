@@ -3,7 +3,7 @@
 
 # AObserver : abstract class
 
-AObserver 클래스는 Notify 추상 메서드를 포함하고 있으며, 이 메서드는 대상 객체(ASubject)로부터 상태 변화를 통지받을 때 실행됩니다.
+AObserver 클래스는 Notify 추상 메서드를 포함하고 있으며, 이 메서드는 대상 객체(ASubject)로부터 상태 변화를 통지받을 때 호출됩니다.
 
 ```
 public abstract class AObserver
