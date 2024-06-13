@@ -4,17 +4,6 @@
 public abstract class AchieveCondition : ASubject
 ```
 
-AchieveCondition는 방문자 패턴과 옵저버패턴을 사용했습니다.  
-
-## Subject를 상속하는 이유
-
-업적조건에 해당하는 객체이기 때문에 업적조건이 만족되었을때 Achive에게 알려야 되기 때문에 ASubject를 상속받아, 모든 조건이 만족되었을때 AObserver를 상속받은 Achive에게 통지합니
-다.  
-
-## 방문자 패턴의 사용 이유
-방문자 패턴의 이점은 객체의 구조와 그 구조를 이루는 요소들과 작업을 독립적으로 분리하고 변경할 수 있습니다.  
-방문자 패턴을 사용한 이유는 업적의 경우 아직 어떤 업적들을 만들지, 어떤 조건들이 필요할지, 업적 조건달성을 확인하기위한 작업과 업적 조건자체를 확인하기위한 작업은 어떻게 만들지 여러 게임들의 업적들을 보면 수많은 업적들과 그 내용이 너무나도 다르기 때문에, 수정과 추가가 쉽게끔 만들고 싶었기 때문에 방문자 패턴을 적용해보고자 했습니다.  
-
 <details>
 
 <summary><strong>추후 리팩토링할 내용</strong></summary>
@@ -25,6 +14,17 @@ AchieveCondition는 방문자 패턴과 옵저버패턴을 사용했습니다.
 3. AchiveCondition을 처음 설계할때는 옵저버패턴과 같이 내부적으로 감시할 객체를 실시간으로 감시하는게 아니라 상태변화에 따라 AchiveCondition의 내부 값을 변경하고 특정 수치를 넘어서면 조건 달성과 함께 Achieve에게 알리는 방식으로 만들고자했습니다. 이와 같은 생각에 방문자 패턴을 조합해서 만들어봤는데, 만들고보니 요소는 너무 비대해지고 역할에 비해 너무 많은 일을 하게되었고 방문자의 로직은 단순 비교하는 등의 너무 빈약해졌습니다.  
 
 </details>
+
+AchieveCondition는 방문자 패턴과 옵저버패턴을 사용했습니다.  
+
+## Subject를 상속하는 이유
+
+업적조건에 해당하는 객체이기 때문에 업적조건이 만족되었을때 Achive에게 알려야 되기 때문에 ASubject를 상속받아, 모든 조건이 만족되었을때 AObserver를 상속받은 Achive에게 통지합니
+다.  
+
+## 방문자 패턴의 사용 이유
+방문자 패턴의 이점은 객체의 구조와 그 구조를 이루는 요소들과 작업을 독립적으로 분리하고 변경할 수 있습니다.  
+방문자 패턴을 사용한 이유는 업적의 경우 아직 어떤 업적들을 만들지, 어떤 조건들이 필요할지, 업적 조건달성을 확인하기위한 작업과 업적 조건자체를 확인하기위한 작업은 어떻게 만들지 여러 게임들의 업적들을 보면 수많은 업적들과 그 내용이 너무나도 다르기 때문에, 수정과 추가가 쉽게끔 만들고 싶었기 때문에 방문자 패턴을 적용해보고자 했습니다.  
 
 ## public 메서드
 
@@ -76,5 +76,16 @@ public Kill(EnemyType type, int id, int killCount, SubjectKill attachKill)
         NotifyObservers();
         attachKill.Detach(OKill);
     };
+}
+```
+
+### Accept
+
+AchieveCondition를 상속받는 모든 객체의 Accept의 구현은 똑같습니다.  
+
+```
+public override bool Accept(IConditionVisitor visitor)
+{
+    return visitor.Visit(this);
 }
 ```
