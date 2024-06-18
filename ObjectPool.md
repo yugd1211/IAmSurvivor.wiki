@@ -14,6 +14,8 @@ ObjectPool<T> 클래스는 제네릭 오브젝트 풀링 기법을 사용하여 
 public ObjectPool(GameObject prefab, int initSize, Transform parentTransform);
 public T Get();
 public List<T> GetAll();
+public void DisableAll();
+public void DestroyAll();
 ```
 
 ### 생성자
@@ -59,4 +61,20 @@ public List<T> GetAll()
 
 Get 함수는 풀에서 비활성화된 객체를 찾아 활성화하여 반환합니다. 만약 모든 객체가 활성화되어 있다면 새로운 객체를 생성하여 풀에 추가하고 반환합니다.  
 
-## Private 메서드
+### DisableAll & DestroyAll
+
+```
+public void DisableAll()
+{
+    foreach (T item in _pool)
+        item.gameObject.SetActive(false);
+}
+public void DestroyAll()
+{
+    foreach (T item in _pool)
+        Object.Destroy(item.gameObject);
+    _pool.Clear();
+}
+```
+이 메서드는 풀에 있는 모든 객체를 파괴하고 리스트를 비웁니다. 오브젝트 풀링의 이론상, 객체를 파괴하는 것은 풀을 완전히 정리하고 모든 리소스를 해제하기 위함입니다.  
+객체를 파괴한 후 리스트를 비우는 이유는 리스트가 이미 파괴된 객체를 참조하고 있지 않도록 하기 위함입니다.
