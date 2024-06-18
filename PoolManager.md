@@ -1,5 +1,87 @@
 # PoolManager
 
+```
+public class PoolManager : Singleton<PoolManager>
+```
+
+PoolManager 클래스는 오브젝트 풀링 기법을 사용하여 풀(Pool)을 관리하는 매니저입니다.  
+이 클래스는 싱글톤 패턴으로 구성되어 있으며 ObjectPool은 이중 딕셔너리(Dictionary<Type, Dictionary<int, object>>)를 사용하여 데이터를 저장하고 관리합니다.  
+
+
+```
+Dictionary<Type, Dictionary<int, object>> _poolDic
+```
+
+외부 딕셔너리의 키를 Type으로 설정한 이유는 Create 및 Get 함수 호출 시 제네릭 타입을 사용하여 해당 클래스 타입을 키로 활용할 수 있게 하기 위함입니다.  
+내부 딕셔너리의 키인 int는 각 객체의 ID 역할을 합니다. 내부 딕셔너리의 값은 타입별로 저장된 객체를 참조하는 ObjectPool입니다.  
+Dictionary<Type, object> 대신 Dictionary<Type, Dictionary<int, object>> 형태의 이중 딕셔너리를 사용하는 이유는 Bullet 클래스의 경우 여러 프리팹으로 구성될 수 있기 때문입니다. 이러한 프리팹을 구별하기 위해 내부 딕셔너리의 키로 int를 저장하게 되었습니다.  
+
+## ObjectPool
+
+```
+public class ObjectPool<T> where T : Component
+```
+
+ObjectPool<T> 클래스는 제네릭 오브젝트 풀링 기법을 사용하여 오브젝트를 관리하는 클래스입니다.  
+프리팹을 바탕으로 초기화된 객체 풀을 생성하고, 필요에 따라 객체를 재사용할 수 있도록 합니다.  
+`where T : Component` 키워드를 붙여 T는 Component를 상속받는 타입으로 제한합니다. 이는 프리팹을 기반으로한 유니티의 게임오브젝트를 관리하기 위해서입니다.  
+
+### Public 메서드
+
+```
+public ObjectPool(GameObject prefab, int initSize, Transform parentTransform);
+public T Get();
+public List<T> GetAll();
+```
+
+#### 생성자
+
+```
+public ObjectPool(GameObject prefab, int initSize, Transform parentTransform)
+{
+    _currPos = 0;
+    _prefab = prefab;
+    _parentTransform = parentTransform;
+    _pool = new List<T>();
+
+    for (int i = 0; i < initSize; i++)
+        AddObject();
+}
+```
+생성자에서는 프리팹과 초기 풀 크기, 부모 트랜스폼을 받아 객체 풀을 초기화합니다. 초기화시 initSize 만큼 객체를 미리 생성하여 풀에 추가합니다.  
+
+#### Get & GetAll
+
+```
+public T Get()
+{
+    if (_currPos >= _pool.Count)
+        _currPos = 0;
+    for (; _currPos < _pool.Count; _currPos++)
+    {
+        if (_pool[_currPos].gameObject.activeSelf)
+            continue;
+        _pool[_currPos].gameObject.SetActive(true);
+        return _pool[_currPos++];
+    }
+    AddObject();
+    _pool[_currPos].gameObject.SetActive(true);
+    return _pool[_currPos++];
+}
+
+public List<T> GetAll()
+{
+    return _pool;
+}
+```
+
+Get 함수는 풀에서 비활성화된 객체를 찾아 활성화하여 반환합니다. 만약 모든 객체가 활성화되어 있다면 새로운 객체를 생성하여 풀에 추가하고 반환합니다.  
+
+
+
+
+
+## 리팩토링
 <details>
 <summary><strong>이전 코드</strong></summary>
 
@@ -221,13 +303,16 @@ public class PoolManager : Singleton<PoolManager>
 <summary><strong>리팩토링후 코드</strong></summary>
 
 ```
-public partial class PoolManager
+public class PoolManager : Singleton<PoolManager>
 {
     public GameObject enemyPrefabs;
     public GameObject expPrefabs;
     public GameObject boxPrefabs;
     public GameObject[] meleePrefabs;
     public GameObject[] rangePrefabs;
+    
+    private readonly Dictionary<Type, Dictionary<int, object>> _poolDic = new Dictionary<Type, Dictionary<int, object>>();
+    
     private void InitCreatePools()
     {
         CreatePool<Enemy>(enemyPrefabs);
@@ -253,11 +338,7 @@ public partial class PoolManager
         InitCreatePools();
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
-}
 
-public partial class PoolManager : Singleton<PoolManager>
-{
-    private readonly Dictionary<Type, Dictionary<int, object>> _poolDic = new Dictionary<Type, Dictionary<int, object>>();
     
     public void CreatePool<T>(GameObject prefab, int id = 0) where T : Component
     {
@@ -299,6 +380,8 @@ public partial class PoolManager : Singleton<PoolManager>
             objectPool.GetType().GetMethod(method)?.Invoke(objectPool, null);
     }
 }
+
+
 
 public class ObjectPool<T> where T : Component
 {
@@ -358,5 +441,6 @@ public class ObjectPool<T> where T : Component
         _pool.Clear();
     }
 }
+
 ```
 </details>
