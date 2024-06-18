@@ -7,4 +7,3 @@ Welcome to the IAmSurvivor wiki!
 - [JsonConverter](https://github.com/yugd1211/IAmSurvivor/wiki/JsonConverter)
 - [Achieve](https://github.com/yugd1211/IAmSurvivor/wiki/Achieve)
 - [AchieveCondition](https://github.com/yugd1211/IAmSurvivor/wiki/AchieveCondition)
-- [Visitor](https://github.com/yugd1211/IAmSurvivor/wiki/Visitor)
