@@ -5,7 +5,7 @@ public class PoolManager : Singleton<PoolManager>
 ```
 
 PoolManager 클래스는 오브젝트 풀링 기법을 사용하여 풀(Pool)을 관리하는 매니저입니다.  
-이 클래스는 싱글톤 패턴으로 구성되어 있으며 ObjectPool은 이중 딕셔너리(Dictionary<Type, Dictionary<int, object>>)를 사용하여 데이터를 저장하고 관리합니다.  
+이 클래스는 싱글톤 패턴으로 구성되어 있으며 [ObjectPool](https://github.com/yugd1211/IAmSurvivor/wiki/ObjectPool)은 이중 딕셔너리(Dictionary<Type, Dictionary<int, object>>)를 사용하여 데이터를 저장하고 관리합니다.  
 
 
 ```
@@ -16,7 +16,7 @@ Dictionary<Type, Dictionary<int, object>> _poolDic
 내부 딕셔너리의 키인 int는 각 객체의 ID 역할을 합니다. 내부 딕셔너리의 값은 타입별로 저장된 객체를 참조하는 ObjectPool입니다.  
 Dictionary<Type, object> 대신 Dictionary<Type, Dictionary<int, object>> 형태의 이중 딕셔너리를 사용하는 이유는 Bullet 클래스의 경우 여러 프리팹으로 구성될 수 있기 때문입니다. 이러한 프리팹을 구별하기 위해 내부 딕셔너리의 키로 int를 저장하게 되었습니다.  
 
-[ObjectPool](https://github.com/yugd1211/IAmSurvivor/wiki/ObjectPool)
+
 
 
 ## 리팩토링
