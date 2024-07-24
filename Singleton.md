@@ -1,7 +1,7 @@
 # Singleton : abstract class
 
-Singleton 클래스는 상속을 통해 사용되는 추상 클래스로, 제네릭한 싱글톤 패턴을 구현했습니다.  
-주된 기능은 해당 클래스를 싱글톤 패턴에 따라 단 하나의 인스턴스로 존재하게 하는 것입니다. 또한, 이 클래스는 Unity의 DontDestroyOnLoad 기능을 사용하여 씬 전환 시에도 파괴되지 않는 인스턴스를 생성합니다. 
+Singleton 클래스는 상속을 통해 사용되는 추상 클래스로, 제네릭 싱글톤 패턴을 구현했습니다. 싱글톤 패턴에 따라 상속받은 클래스는 단 하나의 인스턴스만 존재합니다.  
+Unity의 DontDestroyOnLoad 기능을 사용하여 씬 전환 시에도 파괴되지 않는 인스턴스를 생성합니다.  
 
 <img width="700" alt="스크린샷 2024-07-24 17 01 20" src="https://github.com/user-attachments/assets/a2286fe2-f296-4970-9a82-cbaa77654701">
 
