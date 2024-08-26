@@ -368,9 +368,6 @@ public class ObjectPool<T> where T : Component
 ```
 </details>
 
-```
-public class PoolManager : Singleton<PoolManager>
-```
 
 ```
 Dictionary<Type, Dictionary<int, object>> _poolDic
