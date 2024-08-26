@@ -1,13 +1,12 @@
 아래의 두 추상 클래스는 옵저버 패턴을 구현하기 위한 추상 클래스들입니다.  
 옵저버 패턴은 대상자(Subject)의 상태변화를 관찰자(Observer)에게 통지하면 관찰자는 알림을 받아 상태변화에 따른 조치를 하는 행동 패턴입니다.
 
+<img width="500" src="https://github.com/user-attachments/assets/922ffde4-6830-4734-89c2-c86904255287">  
+
 # AObserver : abstract class
 
 AObserver 클래스는 Notify 추상 메서드를 포함하고 있으며, 이 메서드는 대상 객체(ASubject)로부터 상태 변화를 통지받을 때 호출됩니다.
 
-```
-public abstract class AObserver
-```
 
 대상자의 상태변화가 감지되어 통지할때 관찰자의 Notify함수를 호출합니다. 이 때 AObserver를 상속받은 클래스는 Notify를 override해서 원하는 행동을 실행하면됩니다.
 
