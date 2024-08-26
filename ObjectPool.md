@@ -1,12 +1,12 @@
 # ObjectPool
 
-```
-public class ObjectPool<T> where T : Component
-```
 
 ObjectPool<T> 클래스는 제네릭 오브젝트 풀링 기법을 사용하여 오브젝트를 관리하는 클래스입니다.  
 프리팹을 바탕으로 초기화된 객체 풀을 생성하고, 필요에 따라 객체를 재사용할 수 있도록 합니다.  
 `where T : Component` 키워드를 붙여 T는 Component를 상속받는 타입으로 제한합니다. 이는 프리팹을 기반으로한 유니티의 게임오브젝트를 관리하기 위해서입니다.  
+
+
+<img width="700" src="https://github.com/user-attachments/assets/d0577cac-0960-4cfc-8ad7-701668e71b1c">  
 
 ## Public 메서드
 
